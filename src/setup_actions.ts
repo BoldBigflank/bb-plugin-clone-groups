@@ -1,16 +1,24 @@
+import { runSync } from "./prefab_sync";
+
 export function setupActions(): BarItem[] {
 
     const actions: BarItem[] = [];
 
-    let test_action = new Action('my_test_action', {
-        name: 'My Test Action',
-        icon: 'help',
+    let sync_prefab_instances = new Action('sync_prefab_instances', {
+        name: 'Sync Prefab Instances',
+        icon: 'sync',
+        category: 'edit',
         click() {
-            Blockbench.showQuickMessage('Hello World!');
+            let count = runSync(true);
+            Blockbench.showQuickMessage(`Synced ${count} instance mesh${count === 1 ? '' : 'es'}`);
         }
     })
+    // Place it on the Main Toolbar (the toolbar above the viewport) by default, so it's
+    // usable right away without requiring the user to manually customize the toolbar first.
+    // Users can still remove or move it like any other toolbar button afterwards.
+    Toolbars.tools.add(sync_prefab_instances);
 
-    actions.push(test_action);
+    actions.push(sync_prefab_instances);
 
     return actions;
 }

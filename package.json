@@ -1,15 +1,15 @@
 {
-  "name": "bb-plugin-template-esbuild",
+  "name": "bb-plugin-clone-groups",
   "version": "1.0.0",
-  "description": "A template for building Blockbench plugins using Typescript and esbuild",
+  "description": "A Blockbench plugin that syncs \"i_{name}\" instance groups as repositioned clones of matching \"prefab_{name}\" template groups",
   "main": "src/plugin.ts",
   "type": "module",
   "scripts": {
-    "build": "esbuild src/plugin.ts --bundle --outfile=dist/my_plugin.js",
-    "dev": "esbuild src/plugin.ts --bundle --outfile=dist/my_plugin.js --watch"
+    "build": "esbuild src/plugin.ts --bundle --outfile=dist/clone_groups.js",
+    "dev": "esbuild src/plugin.ts --bundle --outfile=dist/clone_groups.js --watch"
     
   },
-  "author": "JannisX11",
+  "author": "Alex Swan",
   "license": "MIT",
   "dependencies": {
     "blockbench-types": "^5.0.0-beta.0"

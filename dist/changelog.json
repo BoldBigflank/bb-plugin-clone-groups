@@ -1,19 +1,16 @@
 {
 	"1.0.0": {
 		"title": "1.0.0",
-		"date": "2024-01-30",
-		"author": "My Name",
+		"date": "2026-08-01",
+		"author": "Alex Swan",
 		"categories": [
 			{
 				"title": "Features",
 				"list": [
-					"Initial release!"
-				]
-			},
-			{
-				"title": "Fixes",
-				"list": [
-					"Fixed plugin not existing"
+					"Groups named \"prefab_{name}\" act as templates, and Mesh objects named \"i_{name}\" automatically get that prefab's cube/mesh geometry baked into them",
+					"Cubes are converted to box geometry on the fly, preserving their UVs and textures, and positioned using the instance mesh's own origin/rotation",
+					"Automatic re-sync on edits, renames, undo/redo, and project load, plus a manual \"Sync Prefab Instances\" action in the main toolbar",
+					"Support for prefabs nested inside other prefabs (flattened into the baked geometry), with automatic detection of invalid self-referencing cycles"
 				]
 			}
 		]
