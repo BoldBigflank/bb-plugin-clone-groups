@@ -6,7 +6,7 @@ export function setupActions(): BarItem[] {
 
     let sync_prefab_instances = new Action('sync_prefab_instances', {
         name: 'Sync Prefab Instances',
-        icon: 'sync',
+        icon: 'flip_to_front',
         category: 'edit',
         click() {
             let count = runSync(true);

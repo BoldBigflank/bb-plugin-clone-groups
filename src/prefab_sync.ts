@@ -13,8 +13,7 @@ declare global {
     }
 }
 
-const PREFAB_PREFIX = 'prefab_';
-const INSTANCE_PREFIX = 'i_';
+const INSTANCE_PREFIX = 'g_';
 
 interface InstanceInfo {
     mesh: Mesh;
@@ -35,13 +34,6 @@ const lastPrefabSignatures = new Map<string, string>();
 let lastDuplicateWarningKey = '';
 let lastCycleWarningKey = '';
 let syncing = false;
-
-function getPrefabKey(name: string): string | undefined {
-    if (name.startsWith(PREFAB_PREFIX) && name.length > PREFAB_PREFIX.length) {
-        return name.slice(PREFAB_PREFIX.length);
-    }
-    return undefined;
-}
 
 function getInstanceSuffix(name: string): string | undefined {
     if (name.startsWith(INSTANCE_PREFIX) && name.length > INSTANCE_PREFIX.length) {
@@ -78,7 +70,7 @@ function findPrefabsAndInstances(): { prefabsByKey: Map<string, Group>; instance
     const duplicateKeys = new Set<string>();
 
     for (const group of Group.all) {
-        const key = getPrefabKey(group.name);
+        const key = group.name;
         if (!key) continue;
         if (prefabsByKey.has(key)) {
             duplicateKeys.add(key);
@@ -91,7 +83,7 @@ function findPrefabsAndInstances(): { prefabsByKey: Map<string, Group>; instance
         const warningKey = Array.from(duplicateKeys).sort().join('|');
         if (warningKey !== lastDuplicateWarningKey) {
             Blockbench.showQuickMessage(
-                `Multiple "${PREFAB_PREFIX}" groups share the same name for: ${Array.from(duplicateKeys).join(', ')}. Using the first one found for each.`,
+                `Multiple groups share the same name for: ${Array.from(duplicateKeys).join(', ')}. Using the first one found for each.`,
                 4000
             );
             lastDuplicateWarningKey = warningKey;
