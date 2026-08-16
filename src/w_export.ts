@@ -107,9 +107,9 @@ function row(
 	ox: Slot,
 	oy: Slot,
 	oz: Slot,
-	color: Slot,
+	textureIndex: Slot,
 ): string {
-	return minifyArray([type, name, w, h, d, x, y, z, rx, ry, rz, ox, oy, oz, color]);
+	return minifyArray([type, name, w, h, d, x, y, z, rx, ry, rz, ox, oy, oz, textureIndex]);
 }
 
 function convertCube(cube: Cube): string {
@@ -123,6 +123,7 @@ function convertCube(cube: Cube): string {
 	const x = roundHundredth(cube.from[0] + 0.5 * w);
 	const y = roundHundredth(cube.from[1] + 0.5 * h);
 	const z = roundHundredth(cube.from[2] + 0.5 * d);
+	const textureIndex = cube.faces['north']?.getTexture()?.name?.split('_')[0];
 	return row(
 		'c',
 		name,
@@ -138,7 +139,7 @@ function convertCube(cube: Cube): string {
 		roundHundredth(cube.origin[0]),
 		roundHundredth(cube.origin[1]),
 		roundHundredth(cube.origin[2]),
-		cube.color,
+		textureIndex,
 	);
 }
 
@@ -146,6 +147,7 @@ function convertSphere(sphere: Mesh): string {
 	const name = shortName(sphere.name);
 	const { width, height, depth } = meshBoundingSize(sphere);
 	const [x, y, z] = sphere.position;
+	const textureIndex = sphere.faces['north']?.getTexture()?.name?.split('_')[0];
 	return row(
 		's',
 		name,
@@ -161,7 +163,7 @@ function convertSphere(sphere: Mesh): string {
 		roundHundredth(sphere.origin[0]),
 		roundHundredth(sphere.origin[1]),
 		roundHundredth(sphere.origin[2]),
-		sphere.color,
+		textureIndex,
 	);
 }
 
@@ -171,6 +173,7 @@ function convertPlane(plane: Mesh): string {
 	const width = max.x - min.x;
 	const height = max.z - min.z;
 	const [x, y, z] = plane.position;
+	const textureIndex = plane.faces['north']?.getTexture()?.name?.split('_')[0];
 	return row(
 		'p',
 		name,
@@ -186,7 +189,7 @@ function convertPlane(plane: Mesh): string {
 		roundHundredth(plane.origin[0]),
 		roundHundredth(plane.origin[1]),
 		roundHundredth(plane.origin[2]),
-		plane.color,
+		textureIndex,
 	);
 }
 
@@ -194,6 +197,7 @@ function convertCylinder(cylinder: Mesh): string {
 	const name = shortName(cylinder.name);
 	const { width, height, depth } = meshBoundingSize(cylinder);
 	const [x, y, z] = cylinder.position;
+	const textureIndex = cylinder.faces['north']?.getTexture()?.name?.split('_')[0];
 	return row(
 		'cy',
 		name,
@@ -209,7 +213,7 @@ function convertCylinder(cylinder: Mesh): string {
 		roundHundredth(cylinder.origin[0]),
 		roundHundredth(cylinder.origin[1]),
 		roundHundredth(cylinder.origin[2]),
-		cylinder.color,
+		textureIndex,
 	);
 }
 
@@ -217,6 +221,7 @@ function convertPyramid(pyramid: Mesh): string {
 	const name = shortName(pyramid.name);
 	const { width, height, depth } = meshBoundingSize(pyramid);
 	const [x, y, z] = pyramid.position;
+	const textureIndex = pyramid.faces['north']?.getTexture()?.name?.split('_')[0];
 	return row(
 		'py',
 		name,
@@ -232,7 +237,7 @@ function convertPyramid(pyramid: Mesh): string {
 		roundHundredth(pyramid.origin[0]),
 		roundHundredth(pyramid.origin[1]),
 		roundHundredth(pyramid.origin[2]),
-		pyramid.color,
+		textureIndex,
 	);
 }
 
@@ -241,7 +246,6 @@ function convertGroupInstance(
 	position: ArrayVector3,
 	rotation: ArrayVector3,
 	origin: ArrayVector3,
-	color: number,
 ): string {
 	return row(
 		type,
@@ -258,7 +262,7 @@ function convertGroupInstance(
 		roundHundredth(origin[0]),
 		roundHundredth(origin[1]),
 		roundHundredth(origin[2]),
-		color,
+		0
 	);
 }
 
@@ -369,7 +373,6 @@ function convertChild(child: OutlinerNode, groupsByKey: Map<string, Group>): str
 				child.position,
 				child.rotation,
 				child.origin,
-				child.color,
 			);
 		}
 		return convertPrimitiveMesh(child);
@@ -385,7 +388,6 @@ function convertChild(child: OutlinerNode, groupsByKey: Map<string, Group>): str
 			child.origin,
 			child.rotation,
 			child.origin,
-			0,
 		);
 	}
 
