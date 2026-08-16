@@ -1,8 +1,9 @@
 import { runSync } from "./prefab_sync";
+import { setupWExport } from "./w_export";
 
-export function setupActions(): BarItem[] {
+export function setupActions(): Deletable[] {
 
-    const actions: BarItem[] = [];
+    const actions: Deletable[] = [];
 
     let sync_prefab_instances = new Action('sync_prefab_instances', {
         name: 'Sync Prefab Instances',
@@ -19,6 +20,7 @@ export function setupActions(): BarItem[] {
     Toolbars.tools.add(sync_prefab_instances);
 
     actions.push(sync_prefab_instances);
+    actions.push(...setupWExport());
 
     return actions;
 }

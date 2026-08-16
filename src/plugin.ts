@@ -8,7 +8,7 @@ BBPlugin.register('clone_groups', {
     author: 'Alex Swan',
     icon: 'icon.png',
     version: '1.0.0',
-    description: 'Groups named "prefab_{name}" act as templates, and Mesh objects named "i_{name}" automatically have that prefab\'s cube/mesh geometry baked into them, kept in sync as the prefab changes.',
+    description: 'Reusable named groups with g_ instance meshes, plus Export to W for a compact models.js dictionary.',
     variant: 'both',
     min_version: '5.1.0',
     has_changelog: true,

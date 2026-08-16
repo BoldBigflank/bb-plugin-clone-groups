@@ -1,12 +1,22 @@
 ## Clone Groups
 
-Set up reusable "prefabs" in your model:
+Set up reusable named groups in your model:
 
-- Name a group `prefab_{name}` to define a template made of any cubes, meshes, or nested groups.
-- Create a **Mesh** element and name it `i_{name}` (using the same `{name}`) to make it an **instance** of that prefab.
+- Give each **Group** a unique name (e.g. `eyes`) to define a template of cubes, primitive meshes, or nested groups.
+- Create a **Mesh** named `g_{name}` (same `{name}`) to make it an **instance** of that group.
 
-Whenever you edit the prefab, rename a group or mesh, undo/redo, or open a project, every matching instance mesh's geometry is automatically cleared and rebuilt from the prefab's current cubes and meshes. Cubes are converted to box geometry on the fly, and their UVs/textures carry over. The instance mesh itself - its name, origin, rotation, and visibility - is left untouched; only its vertices and faces are replaced, positioned using the instance's own origin/rotation. Move, rotate, or nest an `i_` mesh anywhere in the model and the baked geometry follows it.
+Whenever you edit the group, rename a group or mesh, undo/redo, or open a project, every matching instance mesh's geometry is automatically cleared and rebuilt from the group's current cubes and meshes. The instance mesh itself — its name, origin, rotation, and visibility — is left untouched; only its vertices and faces are replaced. Move, rotate, or nest a `g_` mesh anywhere and the baked geometry follows it.
 
-Prefabs can even contain instances of other prefabs, nested as deep as you like - their baked geometry gets flattened right into the parent prefab's instances too. The only rule: a prefab can never contain an instance of itself (directly or through another prefab), since that would create an infinite loop - the plugin detects this automatically and skips the offending nested instance with a warning instead.
+Groups can contain instances of other groups. A group must never contain an instance of itself (directly or through another group); the plugin detects cycles and skips the offending nested instance with a warning.
 
-Use the **Sync Prefab Instances** action (Edit menu, and in the main toolbar) at any time to force an immediate re-sync of every instance.
+Use **Sync Prefab Instances** (main toolbar) to force an immediate re-sync.
+
+### Export to W
+
+**File → Export → Export to W** writes a `.js` ES module:
+
+```js
+export const models = { eyes: [ /* rows */ ], cat: [ /* rows */, ['g_eyes', …] ] }
+```
+
+Each row has 15 slots: type, name, size (w/h/d), position (x/y/z), rotation (rx/ry/rz), pivot (ox/oy/oz), color. Types are `c`, `s`, `p`, `cy`, `py`, or `g_{groupName}`. Named groups are dictionary keys; `g_` rows are placeholders a loader expands into the referenced group's meshes. The project-named export list includes every visible root object, including all root groups as `g_` rows. Group names must be unique; unknown types, missing targets, and cycles block the export.
